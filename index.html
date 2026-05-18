@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <div class="cloud c5"></div>
+  </div>
+  <!-- Header -->
+  <header>
+    <h1>Weather Dashboard</h1>
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name..." aria-label="City name">
+      <button id="searchBtn" aria-label="Search city weather">Search</button>
+    </div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+    <!-- Map under the dark theme icon -->
+    <div class="map-panel" aria-label="Location map">
+      <div id="map" style="height:300px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.08);"></div>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main>
+    <!-- Location Bar -->
+    <div class="location-bar" id="locationBar" aria-live="polite"></div>
+
+    <!-- Current Weather -->
+    <section id="current-weather">
+      <h2>Current Weather</h2>
+      <div id="weatherResult" class="current-card">
+        <div class="current-left">
+          <div class="current-temp" id="currentTemp"></div>
+          <div class="current-desc" id="currentDesc"></div>
+        </div>
+        <div class="current-metrics" id="currentMetrics"></div>
+      </div>
+    </section>
+
+    <!-- Mode Chips -->
+    <div class="chips" role="tablist" aria-label="Weather modes">
+      <button class="chip is-active" data-mode="overview" role="tab" aria-selected="true">Overview</button>
+      <button class="chip" data-mode="precipitation" role="tab">Precipitation</button>
+      <button class="chip" data-mode="wind" role="tab">Wind</button>
+      <button class="chip" data-mode="humidity" role="tab">Humidity</button>
+      <button class="chip" data-mode="clouds" role="tab">Cloud cover</button>
+    </div>
+
+    <!-- Hourly Forecast -->
+    <section id="hourly">
+      <h2>Hourly</h2>
+      <div id="hourlyScroller" class="hourly-scroller" aria-label="Hourly forecast"></div>
+    </section>
+
+    <!-- Forecast -->
+    <section id="forecast">
+      <h2>5-Day Forecast</h2>
+      <div id="forecastResult" class="forecast-container"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
